@@ -1,0 +1,546 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1325" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <title>Супер спина — Коля</title>
+  <style>
+    :root {
+      --bg: #0b1325; --card: linear-gradient(165deg, rgba(30,45,74,.92), rgba(19,30,52,.98));
+      --inner: rgba(12,20,38,.7); --text: #f8fafc; --muted: #94a3b8;
+      --em: #34d399; --sky: #38bdf8; --teal: #22d3ee; --amb: #fbbf24;
+      --bdr: rgba(148,163,184,.18);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at 50% -10%, #1d3557, #0b1325 55%); background-color: var(--bg); color: var(--text); padding-bottom: 92px; user-select: none; min-height: 100vh; }
+    header { padding: 10px 14px; background: rgba(11,19,37,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--bdr); display: flex; justify-content: space-between; align-items: center; gap: 6px; position: sticky; top: 0; z-index: 30; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo { width: 42px; height: 42px; border-radius: 13px; background: #0e1d36; border: 1.5px solid rgba(52,211,153,.65); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transform: scale(.88); border-radius: 9px; display: block; }
+    header h1 { margin: 0; font-size: 17px; font-weight: 800; background: linear-gradient(95deg, #6ee7b7, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hdr-r { display: flex; gap: 5px; }
+    .pill { background: rgba(39,55,86,.8); border: 1px solid var(--bdr); color: var(--muted); padding: 6px 9px; border-radius: 16px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .pill.on { border-color: rgba(52,211,153,.55); background: rgba(16,185,129,.16); color: var(--em); }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .hero { background: linear-gradient(135deg, #0284c7, #4f46e5); border-radius: 20px; padding: 15px; margin-bottom: 12px; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .rank { background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 800; }
+    .bar-bg { height: 9px; background: rgba(255,255,255,.2); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #22d3ee); transition: width .35s; }
+    .banner { display: none; background: rgba(16,185,129,.2); border: 1px solid rgba(52,211,153,.55); border-radius: 16px; padding: 11px; margin-bottom: 12px; text-align: center; font-weight: 800; font-size: 13.5px; color: #6ee7b7; }
+    .banner.show { display: block; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat { background: var(--card); border: 1px solid var(--bdr); border-radius: 15px; padding: 9px 6px; text-align: center; }
+    .stat b { display: block; font-size: 17px; color: var(--teal); }
+    .stat span { font-size: 11px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 20px; padding: 15px; margin-bottom: 14px; }
+    .card.done { border-color: rgba(52,211,153,.55); }
+    .card.run { border-color: rgba(56,189,248,.75); }
+    .tag { display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 8px; background: rgba(56,189,248,.16); color: var(--sky); margin-bottom: 4px; }
+    .stage { background: #0e1d36; border: 1px solid rgba(56,189,248,.28); border-radius: 16px; margin: 10px 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .stage canvas { width: 100%; height: 210px; display: block; }
+    .stage img { width: 100%; height: auto; display: block; }
+    .how { background: var(--inner); border: 1px solid var(--bdr); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
+    .tip { margin-top: 7px; padding: 6px 8px; border-radius: 9px; background: rgba(6,182,212,.12); color: var(--teal); font-size: 12px; font-weight: 700; }
+    .tbox { background: rgba(30,44,72,.75); border: 1px solid var(--bdr); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+    .t-ph { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--em); }
+    .t-num { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .row2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
+    .btn { border: none; border-radius: 13px; padding: 11px 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .b-sky { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+    .b-em { background: linear-gradient(135deg, #34d399, #059669); color: #022c22; }
+    .b-red { background: rgba(248,113,113,.2); color: #fca5a5; border: 1px solid rgba(248,113,113,.45); }
+    .b-rest { background: rgba(6,182,212,.16); color: var(--teal); border: 1px solid rgba(34,211,238,.35); }
+    .b-amb { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1f1300; }
+    .dots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .dot { padding: 4px 9px; border-radius: 9px; font-size: 11.5px; font-weight: 800; background: rgba(11,19,37,.75); border: 1px solid var(--bdr); color: var(--muted); }
+    .dot.done { background: rgba(16,185,129,.2); border-color: rgba(52,211,153,.55); color: var(--em); }
+    .rew { display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--inner); border: 1px solid var(--bdr); border-radius: 14px; margin-bottom: 8px; }
+    .wheel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .wcol { background: var(--inner); border: 1px solid rgba(56,189,248,.35); border-radius: 14px; padding: 8px; text-align: center; }
+    .wval { font-size: 26px; font-weight: 900; color: var(--teal); margin: 4px 0; }
+    .wbtn { width: 42px; height: 34px; border-radius: 9px; border: 1px solid var(--bdr); background: rgba(30,44,72,.9); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; background: rgba(30,44,72,.8); border: 1px solid var(--bdr); color: var(--sky); cursor: pointer; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fld { background: var(--inner); border: 1px solid var(--bdr); border-radius: 12px; padding: 8px; }
+    .fld label { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .inp { width: 100%; background: #0b1325; border: 1px solid rgba(148,163,184,.3); color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 13.5px; font-weight: 800; font-family: inherit; }
+    nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 456px; margin: 0 auto; height: 64px; background: rgba(15,25,45,.95); backdrop-filter: blur(14px); border: 1px solid rgba(148,163,184,.22); border-radius: 22px; padding: 4px; display: flex; z-index: 40; }
+    nav button { flex: 1; background: transparent; border: none; border-radius: 18px; color: var(--muted); font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; font-family: inherit; }
+    nav button.active { background: rgba(16,185,129,.18); color: var(--em); }
+    nav button.pbtn { color: #fde68a; }
+    nav button.pbtn.active { background: rgba(245,158,11,.22); color: var(--amb); }
+    .psvg { width: 28px; height: 24px; display: block; filter: drop-shadow(0 2px 6px rgba(245,158,11,.45)); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(6,11,22,.9); z-index: 90; align-items: center; justify-content: center; padding: 16px; }
+    .modal.show { display: flex; }
+    .mbox { width: 100%; max-width: 330px; background: #16223a; border: 1px solid rgba(251,191,36,.5); border-radius: 20px; padding: 18px; text-align: center; }
+    .pdots { display: flex; justify-content: center; gap: 12px; margin: 12px 0; }
+    .pdot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--amb); }
+    .pdot.on { background: var(--amb); }
+    .ppad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .pk { height: 46px; border-radius: 12px; border: 1px solid var(--bdr); background: rgba(30,44,72,.9); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<input type="file" id="logoInp" accept="image/*" style="display:none;" onchange="pickLogo(event)" />
+
+<div class="modal" id="pinModal">
+  <div class="mbox">
+    <div style="font-size:28px;">🔐</div>
+    <h3 style="margin:4px 0;" id="pinTitle">PIN-код родителей</h3>
+    <p style="margin:0;font-size:12px;color:var(--muted);" id="pinDesc">Введите 4 цифры</p>
+    <div class="pdots" id="pinDots"><span class="pdot"></span><span class="pdot"></span><span class="pdot"></span><span class="pdot"></span></div>
+    <div id="pinErr" style="color:#fca5a5;font-size:12px;font-weight:700;min-height:16px;"></div>
+    <div class="ppad">
+      <button class="pk" onclick="pinKey('1')">1</button><button class="pk" onclick="pinKey('2')">2</button><button class="pk" onclick="pinKey('3')">3</button>
+      <button class="pk" onclick="pinKey('4')">4</button><button class="pk" onclick="pinKey('5')">5</button><button class="pk" onclick="pinKey('6')">6</button>
+      <button class="pk" onclick="pinKey('7')">7</button><button class="pk" onclick="pinKey('8')">8</button><button class="pk" onclick="pinKey('9')">9</button>
+      <button class="pk" style="font-size:12px;color:#fca5a5;" onclick="pinClear()">Сброс</button>
+      <button class="pk" onclick="pinKey('0')">0</button>
+      <button class="pk" style="font-size:12px;color:var(--muted);" onclick="closePin()">Закрыть</button>
+    </div>
+    <div id="pinSkip" style="display:none;margin-top:8px;">
+      <button class="btn b-rest" style="width:100%;padding:8px;font-size:12px;" onclick="skipPin()">Пропустить (PIN 0000)</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="logo" onclick="document.getElementById('logoInp').click()">
+      <img id="appLogo" src="logo.jpg" alt="Коля" onerror="this.style.display='none';this.parentNode.textContent='🦸';" />
+    </div>
+    <h1>Супер спина</h1>
+  </div>
+  <div class="hdr-r">
+    <button class="pill on" id="modeBtn" onclick="toggleMode()">🎬 Анимация</button>
+    <button class="pill on" id="sndBtn" onclick="toggleSnd()">🔔</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <span class="rank">🛡️ Герой осанки • Коля</span>
+      <button class="pill" style="color:#fff;background:rgba(255,255,255,.22);" onclick="nextGreet()">✨ Девиз</button>
+    </div>
+    <p id="greetTxt" style="margin:0 0 10px;font-size:14.5px;font-weight:800;line-height:1.4;">Привет, Коля! Готов прокачать силу и осанку?</p>
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>Прогресс</span><span id="dayPct">0%</span></div>
+    <div class="bar-bg"><div class="bar-fill" id="dayBar"></div></div>
+  </div>
+
+  <div class="banner" id="dayBanner">✓ Блестяще, Коля! Тренировка на сегодня завершена!</div>
+
+  <div class="stats">
+    <div class="stat"><b id="stStars">0 ⭐</b><span>Звёзды</span></div>
+    <div class="stat"><b id="stStreak">0 дн</b><span>Подряд</span></div>
+    <div class="stat"><b id="stProg">0 / 16</b><span>Подходы</span></div>
+  </div>
+
+  <div id="tab-workout" class="tab active">
+    <div id="exList"></div>
+    <div class="card" id="earlyBox" style="text-align:center;">
+      <button class="btn b-rest" style="width:100%;" onclick="finishEarly()">🏁 Завершить тренировку досрочно</button>
+    </div>
+  </div>
+
+  <div id="tab-rewards" class="tab">
+    <div class="card">
+      <h3 style="margin:0 0 6px;">🎁 Магазин наград Коли</h3>
+      <p id="rewIntro" style="margin:0 0 12px;font-size:12.5px;color:var(--muted);"></p>
+      <div id="rewList"></div>
+    </div>
+  </div>
+
+  <div id="tab-parent" class="tab">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;">⏰ Напоминание</h3>
+        <button class="btn b-rest" style="padding:6px 10px;font-size:12px;" onclick="lockParent()">🔒 Выйти</button>
+      </div>
+      <div class="wheel">
+        <div class="wcol"><div style="font-size:10px;color:var(--muted);font-weight:800;">ЧАСЫ</div><div class="wval" id="pHour">17</div><button class="wbtn" onclick="stepH(-1)">−</button> <button class="wbtn" onclick="stepH(1)">+</button></div>
+        <div style="font-size:24px;font-weight:900;color:var(--sky);">:</div>
+        <div class="wcol"><div style="font-size:10px;color:var(--muted);font-weight:800;">МИНУТЫ</div><div class="wval" id="pMin">00</div><button class="wbtn" onclick="stepM(-5)">−</button> <button class="wbtn" onclick="stepM(5)">+</button></div>
+      </div>
+      <div class="chips">
+        <button class="chip" onclick="setQT(8,0)">08:00</button><button class="chip" onclick="setQT(16,0)">16:00</button>
+        <button class="chip" onclick="setQT(17,0)">17:00</button><button class="chip" onclick="setQT(18,30)">18:30</button><button class="chip" onclick="setQT(20,0)">20:00</button>
+      </div>
+      <div id="alarmSt" style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted);">Выключено</div>
+      <div class="row2" style="margin-bottom:8px;">
+        <button class="btn b-em" onclick="saveAlarm()">⏰ Включить</button>
+        <button class="btn b-red" onclick="offAlarm()">🔕 Выключить</button>
+      </div>
+      <button class="btn b-sky" style="width:100%;" onclick="testAlarm()">🔔 Тест через 5 сек</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;">⭐ Настройки звёзд и наград</h3>
+      <div class="g2">
+        <div class="fld"><label>Звёзд сейчас</label><input type="number" id="cStars" class="inp" min="0" /></div>
+        <div class="fld"><label>За подход (+⭐)</label><input type="number" id="cSet" class="inp" min="0" /></div>
+        <div class="fld"><label>За день (+⭐)</label><input type="number" id="cDay" class="inp" min="0" /></div>
+        <div class="fld"><label>За похвалу (+⭐)</label><input type="number" id="cPrs" class="inp" min="0" /></div>
+      </div>
+      <div id="pRewEd"></div>
+      <button class="btn b-rest" style="width:100%;margin-bottom:8px;" onclick="addRew()">+ Добавить награду</button>
+      <button class="btn b-amb" style="width:100%;" onclick="saveEcon()">💾 Сохранить звёзды и награды</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;">👨‍👩‍👦 Управление</h3>
+      <button class="btn b-em" id="pApproveBtn" style="width:100%;margin-bottom:8px;" onclick="parentPraise()">⭐ Похвалить технику</button>
+      <button class="btn b-amb" style="width:100%;margin-bottom:8px;" onclick="openPin('change1')">🔐 Сменить PIN-код</button>
+      <button class="btn b-rest" style="width:100%;margin-bottom:8px;" onclick="document.getElementById('logoInp').click()">🖼️ Сменить логотип</button>
+      <button class="btn b-rest" style="width:100%;" onclick="resetToday()">🔄 Начать день заново</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button id="nav-workout" class="active" onclick="goTab('workout', this)"><span style="font-size:20px;">🏋️</span><span>Тренировка</span></button>
+  <button id="nav-rewards" onclick="goTab('rewards', this)"><span style="font-size:20px;">🏆</span><span>Награды</span></button>
+  <button id="nav-parent" class="pbtn" onclick="clickParent(this)">
+    <svg class="psvg" viewBox="0 0 36 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="pBg" x1="2" y1="2" x2="34" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f59e0b"/><stop offset="55%" stop-color="#ec4899"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+      <rect x="1.5" y="1.5" width="33" height="27" rx="9" fill="url(#pBg)" stroke="#fde68a" stroke-opacity=".7" stroke-width="1.4"/>
+      <circle cx="11.5" cy="10.2" r="3.6" fill="#fde68a"/><path d="M6.2 22.8C6.5 18.4 8.7 15.6 11.5 15.6C14.3 15.6 16.5 18.4 16.8 22.8H6.2Z" fill="#38bdf8"/>
+      <circle cx="21.5" cy="12.2" r="3.1" fill="#fde68a"/><path d="M17.2 22.8C17.5 19.2 19.1 17 21.5 17C23.9 17 25.5 19.2 25.8 22.8H17.2Z" fill="#34d399"/>
+      <rect x="24.5" y="6.2" width="7.5" height="6.2" rx="1.6" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+      <path d="M26.4 6.2V4.7C26.4 3.6 27.2 2.8 28.25 2.8C29.3 2.8 30.1 3.6 30.1 4.7V6.2" stroke="#fef08a" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <span>Родителям</span>
+  </button>
+</nav>
+
+<script>
+  var KEY = 'superspina_kolya_v14';
+  var EX_IMG = { warmup: 'warmup', wall: 'wall', birddog: 'birddog', deadbug: 'bug', sideplank: 'sideplank' };
+  var EX = [
+    { id: 'warmup', tag: 'Этап 0 • Разминка', title: 'Разминка супергероя', mode: 'hold', sets: 2, labels: ['1 мин: Шаги', '2 мин: Плечи'], sec: 60, meta: '2 минуты разогрева', desc: '1-я минута: шаги с высоким коленом. 2-я минута: круги плечами назад и потягивание вверх.', tip: '💡 Двигайся мягко и без резких рывков.' },
+    { id: 'wall', tag: 'Упражнение 1 • Осанка', title: 'Вытяжение макушкой у стены', mode: 'hold', sets: 3, sec: 20, meta: '3 подхода × 20 сек', desc: 'Прижми к стене 3 точки: затылок, лопатки и таз. Плавно тянись макушкой вверх.', tip: '💡 Представь, что на голове лежит книга.' },
+    { id: 'birddog', tag: 'Упражнение 2 • Баланс', title: 'Птица-собака на четвереньках', mode: 'reps', sets: 4, reps: 12, secRep: 6, meta: '4 подхода × 6 на сторону', desc: 'Вытяни разноимённые прямые руку вперёд и ногу назад в одну линию со спиной.', tip: '💡 Тянись в длину, не задирая ногу выше спины.' },
+    { id: 'deadbug', tag: 'Упражнение 3 • Корсет', title: 'Жук на спине', mode: 'reps', sets: 3, reps: 12, secRep: 5, meta: '3 подхода × 6 на сторону', desc: 'Лёжа на спине, прижми поясницу к коврику и плавно выпрямляй разноимённые руку за голову и ногу над полом.', tip: '💡 Поясница всегда плотно прижата к коврику!' },
+    { id: 'sideplank', tag: 'Упражнение 4 • Щит', title: 'Боковая планка с колен', mode: 'hold', sets: 4, labels: ['1: Левый', '2: Правый', '3: Левый', '4: Правый'], sec: 20, meta: '4 подхода × 20 сек', desc: 'Локоть строго под плечом, колени согнуты назад. Подними таз в прямую линию от головы до колен.', tip: '💡 Чередуй левый и правый бок.' }
+  ];
+  var GREETS = ['Привет, Коля! Готов прокачать силу и осанку?', 'Коля, чемпион! Каждый подход приносит звёзды!', 'Тянись макушкой вверх — спина будет крепкой!'];
+  var DEF_REW = [
+    { id: 'r1', icon: '🎬', title: 'Выбор семейного фильма', cost: 20 },
+    { id: 'r2', icon: '🎮', title: '30 минут любимой игры', cost: 35 },
+    { id: 'r3', icon: '🎢', title: 'Поход в парк / батуты', cost: 70 },
+    { id: 'r4', icon: '🏆', title: 'Супер-приз от родителей', cost: 120 }
+  ];
+
+  var state = { stars: 0, streak: 0, sound: true, mode: 'anim', lastDate: null, today: '', done: {}, dayBonus: false, early: false, praised: false, alarmOn: false, alarmTime: '17:00', pin: null, logo: null, perSet: 1, perDay: 10, perPraise: 5, rewards: DEF_REW.slice() };
+  var timer = null, runId = null, unlocked = false, pH = 17, pM = 0, canvases = {}, draftRew = [], actx = null;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dStr(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY) || localStorage.getItem('superspina_kolya_v13') || localStorage.getItem('superspina_kolya_v12') || localStorage.getItem('superspina_kolya_v11');
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+    if (!Array.isArray(state.rewards) || !state.rewards.length) state.rewards = DEF_REW.slice();
+    var t = dStr(0), y = dStr(-1);
+    if (state.today !== t) {
+      state.today = t; state.done = {}; state.dayBonus = false; state.early = false; state.praised = false;
+      if (state.lastDate && state.lastDate < y) state.streak = 0;
+      save();
+    }
+    var parts = (state.alarmTime || '17:00').split(':');
+    pH = parseInt(parts[0], 10) || 17; pM = parseInt(parts[1], 10) || 0;
+  }
+
+  function imgFallback(el, base) {
+    if (!el.dataset.step) { el.dataset.step = '1'; el.src = base + '.jpeg'; }
+    else if (el.dataset.step === '1') { el.dataset.step = '2'; el.src = base + '.png'; }
+    else { el.onerror = null; }
+  }
+
+  function beep(f, d) {
+    if (!state.sound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!actx) actx = new AC(); if (actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = f; g.gain.value = 0.22;
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + (d || 0.1));
+    } catch (e) {}
+  }
+
+  function toggleSnd() { state.sound = !state.sound; save(); syncHdr(); if (state.sound) beep(880, 0.12); }
+  function toggleMode() { state.mode = (state.mode === 'anim') ? 'img' : 'anim'; save(); renderAll(); }
+  function syncHdr() {
+    var s = document.getElementById('sndBtn'); s.textContent = state.sound ? '🔔' : '🔕'; s.classList.toggle('on', state.sound);
+    document.getElementById('modeBtn').textContent = (state.mode === 'anim') ? '🎬 Анимация' : '🖼️ Картинка';
+    if (state.logo) { var im = document.getElementById('appLogo'); im.style.display = 'block'; im.src = state.logo; }
+  }
+  function pickLogo(ev) {
+    var f = ev.target.files && ev.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function (e) {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas'); c.width = 256; c.height = 256;
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#0e1d36'; ctx.fillRect(0, 0, 256, 256);
+        var m = Math.min(im.width, im.height);
+        ctx.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 22, 22, 212, 212);
+        state.logo = c.toDataURL('image/jpeg', 0.88); save(); syncHdr();
+      };
+      im.src = e.target.result;
+    };
+    r.readAsDataURL(f); ev.target.value = '';
+  }
+
+  var pinMode = null, pinVal = '', pinFirst = '';
+  function openPin(m) {
+    pinMode = m; pinVal = ''; pinFirst = ''; updDots();
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinTitle').textContent = (m === 'setup1') ? 'Создайте PIN-код' : (m === 'change1' ? 'Новый PIN-код' : 'Введите PIN-код');
+    document.getElementById('pinDesc').textContent = (m === 'unlock') ? 'Доступ во вкладку «Родителям»' : 'Придумайте 4 цифры';
+    document.getElementById('pinSkip').style.display = (m === 'setup1') ? 'block' : 'none';
+    document.getElementById('pinModal').classList.add('show');
+  }
+  function closePin() { document.getElementById('pinModal').classList.remove('show'); pinVal = ''; pinMode = null; }
+  function skipPin() { state.pin = '0000'; save(); closePin(); }
+  function updDots() { document.querySelectorAll('#pinDots .pdot').forEach(function (d, i) { d.classList.toggle('on', i < pinVal.length); }); }
+  function pinClear() { pinVal = ''; document.getElementById('pinErr').textContent = ''; updDots(); }
+  function pinKey(k) {
+    if (pinVal.length >= 4) return;
+    pinVal += k; updDots();
+    if (pinVal.length === 4) {
+      var v = pinVal; pinVal = '';
+      setTimeout(function () {
+        updDots();
+        if (pinMode === 'setup1' || pinMode === 'change1') {
+          pinFirst = v; pinMode = (pinMode === 'setup1') ? 'setup2' : 'change2';
+          document.getElementById('pinTitle').textContent = 'Повторите PIN-код';
+        } else if (pinMode === 'setup2' || pinMode === 'change2') {
+          if (v === pinFirst) { state.pin = v; save(); closePin(); alert('PIN-код сохранён!'); }
+          else { pinMode = (pinMode === 'setup2') ? 'setup1' : 'change1'; document.getElementById('pinErr').textContent = 'Не совпали, повторите'; }
+        } else if (pinMode === 'unlock') {
+          if (v === state.pin) { unlocked = true; closePin(); goTab('parent', document.getElementById('nav-parent')); }
+          else document.getElementById('pinErr').textContent = 'Неверный PIN-код';
+        }
+      }, 120);
+    }
+  }
+  function clickParent(btn) { if (!state.pin) { state.pin = '0000'; save(); } if (unlocked) goTab('parent', btn); else openPin('unlock'); }
+  function lockParent() { unlocked = false; goTab('workout', document.getElementById('nav-workout')); }
+
+  function syncAlarm() {
+    document.getElementById('pHour').textContent = pad2(pH);
+    document.getElementById('pMin').textContent = pad2(pM);
+    var st = document.getElementById('alarmSt');
+    st.textContent = state.alarmOn ? ('✓ Включено каждый день в ' + state.alarmTime) : 'Напоминание выключено';
+    st.style.color = state.alarmOn ? '#34d399' : '#94a3b8';
+  }
+  function stepH(d) { pH = (pH + d + 24) % 24; syncAlarm(); }
+  function stepM(d) { pM = (pM + d + 60) % 60; syncAlarm(); }
+  function setQT(h, m) { pH = h; pM = m; syncAlarm(); }
+  function getLN() { return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null; }
+  async function saveAlarm() {
+    var tv = pad2(pH) + ':' + pad2(pM), LN = getLN();
+    state.alarmOn = true; state.alarmTime = tv; save(); syncAlarm();
+    if (!LN) { alert('Сохранено ' + tv + ' (сработает в APK).'); return; }
+    try {
+      await LN.requestPermissions();
+      await LN.cancel({ notifications: [{ id: 101 }] }).catch(function () {});
+      await LN.schedule({ notifications: [{ id: 101, title: '🦸 Супер спина ждёт, Коля!', body: 'Время размяться и собрать звёзды! ⭐', schedule: { on: { hour: pH, minute: pM } } }] });
+      alert('Напоминание включено на ' + tv);
+    } catch (e) { alert('Ошибка: ' + e.message); }
+  }
+  async function offAlarm() {
+    var LN = getLN(); if (LN) await LN.cancel({ notifications: [{ id: 101 }] }).catch(function () {});
+    state.alarmOn = false; save(); syncAlarm();
+  }
+  async function testAlarm() {
+    var LN = getLN(); if (!LN) { alert('Тест работает внутри APK на телефоне.'); return; }
+    try {
+      await LN.requestPermissions();
+      await LN.schedule({ notifications: [{ id: 102, title: '🦸 Проверка связи, Коля!', body: 'Уведомления работают! ⭐', schedule: { at: new Date(Date.now() + 5000) } }] });
+      alert('Уведомление придёт через 5 секунд!');
+    } catch (e) { alert('Ошибка: ' + e.message); }
+  }
+
+  function syncEcon() {
+    document.getElementById('cStars').value = state.stars;
+    document.getElementById('cSet').value = state.perSet;
+    document.getElementById('cDay').value = state.perDay;
+    document.getElementById('cPrs').value = state.perPraise;
+    draftRew = state.rewards.map(function (r) { return Object.assign({}, r); });
+    document.getElementById('pRewEd').innerHTML = draftRew.map(function (r, i) {
+      return '<div class="fld" style="margin-bottom:8px;"><div style="display:flex;gap:6px;margin-bottom:6px;">' +
+        '<input class="inp" style="width:48px;text-align:center;" value="' + r.icon + '" onchange="draftRew[' + i + '].icon=this.value||\'🎁\'">' +
+        '<input class="inp" style="flex:1;" value="' + r.title + '" onchange="draftRew[' + i + '].title=this.value">' +
+        '<button class="btn b-red" style="padding:6px 9px;" onclick="delRew(' + i + ')">✕</button></div>' +
+        '<input type="number" class="inp" style="width:96px;" value="' + r.cost + '" onchange="draftRew[' + i + '].cost=Math.max(1,+this.value||1)"> ⭐</div>';
+    }).join('');
+    document.getElementById('rewIntro').innerHTML = 'Подход: <b>+' + state.perSet + ' ⭐</b> • День: <b>+' + state.perDay + ' ⭐</b> • Похвала: <b>+' + state.perPraise + ' ⭐</b>';
+    var pb = document.getElementById('pApproveBtn');
+    pb.disabled = !!state.praised;
+    pb.textContent = state.praised ? '✓ Похвала сегодня начислена' : ('⭐ Похвалить технику (+' + state.perPraise + ' ⭐)');
+  }
+  function addRew() { draftRew.push({ id: 'r_' + Date.now(), icon: '🌟', title: 'Новый приз', cost: 25 }); state.rewards = draftRew; syncEcon(); }
+  function delRew(i) { if (draftRew.length <= 1) return; draftRew.splice(i, 1); state.rewards = draftRew; syncEcon(); }
+  function saveEcon() {
+    state.stars = Math.max(0, parseInt(document.getElementById('cStars').value, 10) || 0);
+    state.perSet = Math.max(0, parseInt(document.getElementById('cSet').value, 10) || 0);
+    state.perDay = Math.max(0, parseInt(document.getElementById('cDay').value, 10) || 0);
+    state.perPraise = Math.max(0, parseInt(document.getElementById('cPrs').value, 10) || 0);
+    state.rewards = draftRew.slice(); save(); renderAll(); alert('Сохранено!');
+  }
+
+  function stopT() { if (timer) { clearInterval(timer); timer = null; } runId = null; }
+  function startEx(id) {
+    stopT(); if (state.early) return;
+    var ex = EX.find(function (x) { return x.id === id; }); if (!ex) return;
+    if ((state.done[id] || 0) >= ex.sets) return;
+    runId = id; renderAll(); beep(660, 0.14);
+    var tEl = document.getElementById('t-' + id), pEl = document.getElementById('p-' + id);
+    if (ex.mode === 'hold') {
+      var s = 0; pEl.textContent = 'Держим!';
+      timer = setInterval(function () {
+        s++; tEl.textContent = s + ' / ' + ex.sec + ' с';
+        if (s < ex.sec) beep(s >= ex.sec - 3 ? 1046 : 880, 0.06);
+        else { stopT(); doneSet(id); }
+      }, 1000);
+    } else {
+      var r = 1, st = 0; pEl.textContent = 'Повтор 1 / ' + ex.reps;
+      timer = setInterval(function () {
+        st++;
+        if (st >= ex.secRep) {
+          st = 0; r++;
+          if (r <= ex.reps) { pEl.textContent = 'Повтор ' + r + ' / ' + ex.reps; tEl.textContent = r + ' / ' + ex.reps; beep(880, 0.09); }
+          else { stopT(); doneSet(id); }
+        } else beep(660, 0.05);
+      }, 1000);
+    }
+  }
+  function doneSet(id) {
+    stopT(); if (state.early) return;
+    var ex = EX.find(function (x) { return x.id === id; }); if (!ex) return;
+    var cur = state.done[id] || 0; if (cur >= ex.sets) return;
+    state.done[id] = cur + 1; state.stars += state.perSet;
+    var all = EX.every(function (x) { return (state.done[x.id] || 0) >= x.sets; });
+    if (all && !state.dayBonus) {
+      state.dayBonus = true; state.stars += state.perDay;
+      var t = dStr(0), y = dStr(-1);
+      if (state.lastDate !== t) { state.streak = (state.lastDate === y) ? state.streak + 1 : 1; state.lastDate = t; }
+      beep(1046, 0.35);
+    } else beep(784, 0.16);
+    save(); renderAll();
+  }
+  function finishEarly() {
+    if (!confirm('Завершить тренировку досрочно (+3 ⭐)?')) return;
+    stopT(); state.early = true; if (!state.dayBonus) { state.dayBonus = true; state.stars += 3; state.lastDate = dStr(0); state.streak = Math.max(1, state.streak); }
+    save(); renderAll();
+  }
+  function claimRew(id) {
+    var r = state.rewards.find(function (x) { return x.id === id; }); if (!r) return;
+    if (state.stars < r.cost) { alert('Нужно ещё ' + (r.cost - state.stars) + ' ⭐!'); return; }
+    if (confirm('Забрать «' + r.title + '» за ' + r.cost + ' ⭐?')) { state.stars -= r.cost; save(); renderAll(); }
+  }
+  function parentPraise() { if (state.praised) return; state.praised = true; state.stars += state.perPraise; save(); renderAll(); }
+  function resetToday() { if (confirm('Сбросить сегодняшние подходы?')) { stopT(); state.done = {}; state.dayBonus = false; state.early = false; save(); renderAll(); } }
+  function nextGreet() { document.getElementById('greetTxt').textContent = GREETS[Math.floor(Math.random() * GREETS.length)]; }
+
+  window.renderExerciseScene = function (id, info) {
+    var ctx = info.ctx; ctx.clearRect(0, 0, info.w, info.h);
+    ctx.fillStyle = '#38bdf8'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Проверьте файл animations.js в папке app', info.w / 2, info.h / 2);
+  };
+  function regCanvases() {
+    canvases = {};
+    if (state.mode !== 'anim') return;
+    EX.forEach(function (ex) {
+      var el = document.getElementById('anim-' + ex.id); if (!el) return;
+      var w = Math.max(280, el.clientWidth || 320), h = 210, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      el.width = w * dpr; el.height = h * dpr;
+      var ctx = el.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvases[ex.id] = { ctx: ctx, w: w, h: h };
+    });
+  }
+  function animLoop(ms) {
+    if (state.mode === 'anim' && !document.hidden && document.getElementById('tab-workout').classList.contains('active')) {
+      var t = ms / 1000;
+      Object.keys(canvases).forEach(function (id) { window.renderExerciseScene(id, canvases[id], t); });
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  function renderAll() {
+    syncHdr();
+    var totD = 0, totT = 0;
+    EX.forEach(function (x) { totD += Math.min(x.sets, state.done[x.id] || 0); totT += x.sets; });
+    var dayDone = (totD >= totT) || state.early;
+    var pct = state.early ? 100 : Math.round((totD / totT) * 100);
+    document.getElementById('dayPct').textContent = pct + '%';
+    document.getElementById('dayBar').style.width = pct + '%';
+    document.getElementById('stStars').textContent = state.stars + ' ⭐';
+    document.getElementById('stStreak').textContent = state.streak + ' дн';
+    document.getElementById('stProg').textContent = totD + ' / ' + totT;
+    document.getElementById('dayBanner').classList.toggle('show', dayDone);
+    document.getElementById('earlyBox').style.display = dayDone ? 'none' : 'block';
+
+    document.getElementById('exList').innerHTML = EX.map(function (ex) {
+      var d = Math.min(ex.sets, state.done[ex.id] || 0), fin = (d >= ex.sets) || state.early, run = (runId === ex.id);
+      var base = EX_IMG[ex.id];
+      var media = (state.mode === 'anim')
+        ? '<canvas id="anim-' + ex.id + '"></canvas>'
+        : '<img src="' + base + '.jpg" onerror="imgFallback(this,\'' + base + '\')" alt="' + ex.title + '" />';
+      var dots = '';
+      for (var i = 1; i <= ex.sets; i++) {
+        var lbl = (ex.labels && ex.labels[i - 1]) || ('Подход ' + i);
+        dots += '<span class="dot ' + (i <= d ? 'done' : '') + '">' + (i <= d ? '✓ ' + lbl : lbl) + '</span>';
+      }
+      var b1 = run
+        ? '<button class="btn b-red" onclick="stopT();renderAll()">⏹ Стоп</button>'
+        : '<button class="btn b-sky" ' + (fin ? 'disabled' : '') + ' onclick="startEx(\'' + ex.id + '\')">▶ Старт</button>';
+      return '<div class="card ' + (fin ? 'done ' : '') + (run ? 'run' : '') + '">' +
+        '<span class="tag">' + (fin ? '✓ Выполнено' : ex.tag) + '</span>' +
+        '<h2 style="margin:0 0 3px;font-size:17px;">' + ex.title + '</h2>' +
+        '<div style="font-size:12px;color:var(--sky);font-weight:700;">' + ex.meta + '</div>' +
+        '<div class="stage">' + media + '</div>' +
+        '<div class="how">' + ex.desc + '<div class="tip">' + ex.tip + '</div></div>' +
+        '<div class="tbox"><div class="t-ph" id="p-' + ex.id + '">' + (fin ? 'Готово!' : 'Готов к подходу') + '</div>' +
+        '<div class="t-num" id="t-' + ex.id + '">' + (fin ? '✓' : (ex.mode === 'hold' ? ex.sec + ' сек' : '1 / ' + ex.reps)) + '</div></div>' +
+        '<div class="row2">' + b1 + '<button class="btn b-em" ' + (fin ? 'disabled' : '') + ' onclick="doneSet(\'' + ex.id + '\')">✓ Засчитать</button></div>' +
+        '<div class="dots">' + dots + '</div></div>';
+    }).join('');
+
+    document.getElementById('rewList').innerHTML = state.rewards.map(function (r) {
+      var ok = state.stars >= r.cost;
+      return '<div class="rew"><div style="font-size:24px;">' + r.icon + '</div><div style="flex:1;"><b>' + r.title + '</b><div style="font-size:12px;color:var(--teal);">' + r.cost + ' ⭐</div></div>' +
+        '<button class="btn ' + (ok ? 'b-em' : 'b-rest') + '" style="padding:8px 12px;font-size:12px;" onclick="claimRew(\'' + r.id + '\')">' + (ok ? 'Забрать!' : 'Копим') + '</button></div>';
+    }).join('');
+
+    regCanvases(); syncAlarm(); syncEcon();
+  }
+
+  function goTab(name, btn) {
+    if (name !== 'workout' && timer) { stopT(); renderAll(); }
+    document.querySelectorAll('.tab').forEach(function (el) { el.classList.remove('active'); });
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('nav button').forEach(function (b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    if (name === 'workout') setTimeout(regCanvases, 30);
+    if (name === 'parent') syncEcon();
+  }
+
+  load(); renderAll(); requestAnimationFrame(animLoop);
+  if (!state.pin) setTimeout(function () { openPin('setup1'); }, 350);
+</script>
+<script src="animations.js"></script>
+</body>
+</html>
